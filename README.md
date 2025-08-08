@@ -16,24 +16,24 @@ The jar folder will store the built jar of your term project.
 
 # Required Information when Submitting Tank Game
 
-## Version of Java Used:
+## Version of Java Used: Java SDK 17
 
-## IDE used: 
+## IDE used: Intellij IDEA
 
-## Steps to Import project into IDE:
+## Steps to Import project into IDE: 
 
-## Steps to Build Your Project:
+## Steps to Build Your Project: .\build.bat
  
-## Steps to run your Project:
+## Steps to run your Project: .\run.bat
 
-## Controls to play your Game:
+## Controls to play your Game: 
 
-|               | Player 1 | Player 2 |
-|---------------|----------|----------|
-|  Forward      |          |          |
-|  Backward     |          |          |
-|  Rotate left  |          |          |
-|  Rotate Right |          |          |
-|  Shoot        |          |          |
+|               | Player 1  | Player 2    |
+|---------------|-----------|-------------|
+|  Forward      | W         | Up arrow    |
+|  Backward     | S         | Down arrow  |
+|  Rotate left  | A         | Left arrow  |
+|  Rotate Right | D         | Right arrow |
+|  Shoot        | Space bar | Enter       |
 
 <!-- You may add more controls if you need to. -->
