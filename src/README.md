@@ -16,15 +16,15 @@ The jar folder will store the built jar of your term project.
 
 # Required Information when Submitting Tank Game
 
-## Version of Java Used: Java SDK 17
+## Version of Java Used: 21.0.7
 
 ## IDE used: Intellij IDEA
 
-## Steps to Import project into IDE: 
+## Steps to Import project into IDE: git clone with repository and then cd TankWarsGame
 
-## Steps to Build Your Project: .\build.bat
+## Steps to Build Your Project: javac TankWarsGame.java
  
-## Steps to run your Project: .\run.bat
+## Steps to run your Project: java -jar TankWarsGame.jar or to run after compiled: java TankWarsGame
 
 ## Controls to play your Game: 
 
