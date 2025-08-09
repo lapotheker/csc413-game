@@ -16,7 +16,6 @@ public class TankWarsGame extends JFrame implements KeyListener, Runnable {
     private static final int VIEWPORT_WIDTH = SPLIT_WIDTH;
     private static final int VIEWPORT_HEIGHT = GAME_HEIGHT;
 
-    // World dimensions
     public static final int WORLD_WIDTH = 1600;
     public static final int WORLD_HEIGHT = 1200;
 
@@ -50,27 +49,21 @@ public class TankWarsGame extends JFrame implements KeyListener, Runnable {
         powerUps = new ArrayList<>();
         explosions = new ArrayList<>();
 
-        // Create rock tanks in the larger world
         Point[] spawnPoints = getSpawnPoints(selectedMap);
         Rock rock1 = new Rock(spawnPoints[0].x, spawnPoints[0].y, new Color(102, 51, 0), 1, this);
         Rock rock2 = new Rock(spawnPoints[1].x, spawnPoints[1].y, new Color(64, 64, 64), 2, this);
 
-        // Set sprite managers
         rock1.setSpriteManager(spriteManager);
         rock2.setSpriteManager(spriteManager);
 
         rocks.add(rock1);
         rocks.add(rock2);
 
-        // Create walls based on selected map
         createMapLayout(selectedMap);
 
-        // Set sprite manager for walls
         for (Wall wall : walls) {
             wall.setSpriteManager(spriteManager);
         }
-
-        // Create themed power-ups
         createPowerUps();
     }
 
@@ -80,11 +73,11 @@ public class TankWarsGame extends JFrame implements KeyListener, Runnable {
 
     public Point[] getSpawnPoints(int mapIndex) {
         switch (mapIndex) {
-            case 0: // Open Arena
+            case 0:
                 return new Point[]{new Point(150, 150), new Point(WORLD_WIDTH - 200, WORLD_HEIGHT - 200)};
-            case 1: // Maze
+            case 1:
                 return new Point[]{new Point(100, 100), new Point(WORLD_WIDTH - 150, WORLD_HEIGHT - 150)};
-            case 2: // Fortress
+            case 2:
                 return new Point[]{new Point(200, WORLD_HEIGHT / 2), new Point(WORLD_WIDTH - 250, WORLD_HEIGHT / 2)};
             default:
                 return new Point[]{new Point(150, 150), new Point(WORLD_WIDTH - 200, WORLD_HEIGHT - 200)};
@@ -212,7 +205,7 @@ public class TankWarsGame extends JFrame implements KeyListener, Runnable {
     private List<Point> getPowerUpLocations(int mapIndex) {
         List<Point> locations = new ArrayList<>();
         switch (mapIndex) {
-            case 0: // Open Arena
+            case 0:
                 locations.add(new Point(WORLD_WIDTH / 2, 200));
                 locations.add(new Point(WORLD_WIDTH / 2, WORLD_HEIGHT - 200));
                 locations.add(new Point(350, WORLD_HEIGHT / 2));
@@ -222,7 +215,7 @@ public class TankWarsGame extends JFrame implements KeyListener, Runnable {
                 locations.add(new Point(400, WORLD_HEIGHT - 300));
                 locations.add(new Point(WORLD_WIDTH - 400, WORLD_HEIGHT - 300));
                 break;
-            case 1: // Maze
+            case 1:
                 locations.add(new Point(250, 250));
                 locations.add(new Point(WORLD_WIDTH / 2, 300));
                 locations.add(new Point(WORLD_WIDTH - 250, 250));
@@ -232,7 +225,7 @@ public class TankWarsGame extends JFrame implements KeyListener, Runnable {
                 locations.add(new Point(WORLD_WIDTH / 2, WORLD_HEIGHT - 300));
                 locations.add(new Point(WORLD_WIDTH - 250, WORLD_HEIGHT - 250));
                 break;
-            case 2: // Fortress
+            case 2:
                 locations.add(new Point(WORLD_WIDTH / 2, WORLD_HEIGHT / 2 - 100));
                 locations.add(new Point(WORLD_WIDTH / 2, WORLD_HEIGHT / 2 + 100));
                 locations.add(new Point(WORLD_WIDTH / 2 - 150, WORLD_HEIGHT / 2));
@@ -247,7 +240,7 @@ public class TankWarsGame extends JFrame implements KeyListener, Runnable {
     }
 
     private void setupWindow() {
-        setTitle("Rock Paper Scissors Wars - Enhanced Edition");
+        setTitle("Rock Paper Scissors Wars");
         setSize(GAME_WIDTH, GAME_HEIGHT);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
@@ -333,9 +326,9 @@ public class TankWarsGame extends JFrame implements KeyListener, Runnable {
                 break;
             case START_SCREEN:
                 if (keys[KeyEvent.VK_SPACE] || keys[KeyEvent.VK_ENTER]) {
-                    currentState = GameState.MAP_SELECT; // Go to map select instead of playing
+                    currentState = GameState.MAP_SELECT;
                     soundManager.playMenuSelect();
-                    keys[KeyEvent.VK_SPACE] = false; // Prevent immediate triggering
+                    keys[KeyEvent.VK_SPACE] = false;
                     keys[KeyEvent.VK_ENTER] = false;
                 }
                 break;
@@ -367,14 +360,14 @@ public class TankWarsGame extends JFrame implements KeyListener, Runnable {
             soundManager.playMenuMove();
         }
         if (keys[KeyEvent.VK_ENTER] || keys[KeyEvent.VK_SPACE]) {
-            initializeGame(); // Initialize the game here
-            currentState = GameState.PLAYING; // Go directly to playing
+            initializeGame();
+            currentState = GameState.PLAYING;
             soundManager.playGameStart();
-            keys[KeyEvent.VK_ENTER] = false; // Prevent immediate triggering
+            keys[KeyEvent.VK_ENTER] = false;
             keys[KeyEvent.VK_SPACE] = false;
         }
         if (keys[KeyEvent.VK_ESCAPE]) {
-            currentState = GameState.START_SCREEN; // Allow going back to start screen
+            currentState = GameState.START_SCREEN;
             keys[KeyEvent.VK_ESCAPE] = false;
         }
     }
@@ -728,23 +721,18 @@ public class TankWarsGame extends JFrame implements KeyListener, Runnable {
     private void drawViewport(Graphics2D g, Rock focusRock, int viewX, int viewY, int viewWidth, int viewHeight) {
         AffineTransform originalTransform = g.getTransform();
 
-        // Calculate camera position (center on the rock)
         double cameraX = focusRock.getX() + 20 - viewWidth / 2.0;
         double cameraY = focusRock.getY() + 20 - viewHeight / 2.0;
 
-        // Clamp camera to world bounds
         cameraX = Math.max(0, Math.min(WORLD_WIDTH - viewWidth, cameraX));
         cameraY = Math.max(0, Math.min(WORLD_HEIGHT - viewHeight, cameraY));
 
-        // Set up viewport transformation
         g.translate(viewX, viewY);
         g.translate(-cameraX, -cameraY);
 
-        // Draw battlefield background
         g.setColor(new Color(160, 82, 45));
         g.fillRect((int) cameraX, (int) cameraY, viewWidth, viewHeight);
 
-        // Add texture in visible area
         g.setColor(new Color(139, 69, 19));
         for (int i = 0; i < 200; i++) {
             int x = (int) cameraX + (i * 137) % viewWidth;
@@ -754,44 +742,37 @@ public class TankWarsGame extends JFrame implements KeyListener, Runnable {
             }
         }
 
-        // Draw game objects that are visible in this viewport
         Rectangle viewportBounds = new Rectangle((int) cameraX - 50, (int) cameraY - 50,
                 viewWidth + 100, viewHeight + 100);
 
-        // Draw walls
         for (Wall wall : walls) {
             if (viewportBounds.intersects(new Rectangle(wall.getX(), wall.getY(), 50, 50))) {
                 wall.draw(g);
             }
         }
 
-        // Draw power-ups
         for (PowerUp powerUp : powerUps) {
             if (viewportBounds.contains(powerUp.getX(), powerUp.getY())) {
                 powerUp.draw(g);
             }
         }
 
-        // Draw all rocks (always visible for gameplay)
         for (Rock rock : rocks) {
             rock.draw(g);
         }
 
-        // Draw paper bullets
         for (Paper paper : papers) {
             if (viewportBounds.contains((int) paper.getX(), (int) paper.getY())) {
                 paper.draw(g);
             }
         }
 
-        // Draw explosions
         for (Explosion explosion : explosions) {
             if (viewportBounds.contains((int) explosion.getX(), (int) explosion.getY())) {
                 explosion.draw(g);
             }
         }
 
-        // Draw enemy indicator
         drawEnemyIndicator(g, focusRock, cameraX, cameraY, viewWidth, viewHeight);
 
         g.setTransform(originalTransform);

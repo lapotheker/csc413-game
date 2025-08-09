@@ -18,7 +18,6 @@ class PowerUp {
         double pulseScale = 1.0 + 0.3 * Math.sin(time / 200.0);
         int size = (int) (32 * pulseScale);
 
-        // Get appropriate sprite
         String spriteName = "health";
         switch (type) {
             case PAPER_HEALTH: spriteName = "health"; break;
@@ -29,7 +28,6 @@ class PowerUp {
 
         BufferedImage powerUpSprite = spriteManager.getSprite(spriteName);
 
-        // Draw glowing background effect
         float alpha = 0.4f + 0.3f * (float) Math.sin(time / 300.0);
         g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha));
 
@@ -39,11 +37,9 @@ class PowerUp {
 
         g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1.0f));
 
-        // Draw the power-up sprite
         if (powerUpSprite != null) {
             g.drawImage(powerUpSprite, x - size/2, y - size/2, size, size, null);
         } else {
-            // Fallback to original drawing
             drawFallbackPowerUp(g, size);
         }
     }

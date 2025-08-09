@@ -46,7 +46,6 @@ class Paper {
         g.translate(x, y);
         g.rotate(Math.atan2(vy, vx));
 
-        // Enhanced bullet visual with damage indication
         if (damage > 25) {
             g.setColor(Color.WHITE);
             g.fillRect(-8, -6, 16, 12);

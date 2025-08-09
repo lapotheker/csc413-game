@@ -43,25 +43,21 @@ class Explosion {
         float alpha = 1.0f - (float) frame / MAX_FRAMES;
         g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha));
 
-        // Try to use explosion sprite
         BufferedImage explosionSprite = spriteManager.getSprite("explosion");
         int size = (int) (50 * (1.0 - (double) frame / MAX_FRAMES));
 
         if (explosionSprite != null && frame < 15) {
-            // Scale the explosion sprite based on frame
             double scale = 1.0 + ((double) frame / 15.0);
             int scaledSize = (int) (size * scale);
             g.drawImage(explosionSprite, (int) x - scaledSize/2, (int) y - scaledSize/2,
                     scaledSize, scaledSize, null);
         } else {
-            // Fallback explosion effect
             g.setColor(new Color(139, 69, 19));
             g.fillOval((int) x - size / 2, (int) y - size / 2, size, size);
             g.setColor(new Color(160, 82, 45));
             g.fillOval((int) x - size / 3, (int) y - size / 3, size / 3 * 2, size / 3 * 2);
         }
 
-        // Draw particles
         for (Particle particle : particles) {
             particle.draw(g);
         }
@@ -97,7 +93,7 @@ class Explosion {
             y += vy;
             vx *= 0.95;
             vy *= 0.95;
-            vy += 0.1; // Gravity effect
+            vy += 0.1;
         }
 
         public void draw(Graphics2D g) {

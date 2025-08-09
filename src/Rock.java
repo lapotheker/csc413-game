@@ -13,7 +13,6 @@ class Rock {
     private TankWarsGame game;
     private SpriteManager spriteManager;
 
-    // Power-up effects
     private double speedMultiplier = 1.0;
     private double damageMultiplier = 1.0;
     private boolean hasRockShield = false;
@@ -160,10 +159,8 @@ class Rock {
         g.translate(x + SIZE/2, y + SIZE/2);
         g.rotate(Math.toRadians(angle));
 
-        // Draw tank sprite
         BufferedImage tankSprite = spriteManager.getSprite(playerId == 1 ? "tank1" : "tank2");
         if (tankSprite != null) {
-            // Apply color tinting if speed boost is active
             if (speedBoostTimer > 0) {
                 g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.8f));
                 g.setColor(Color.YELLOW);
@@ -173,7 +170,6 @@ class Rock {
 
             g.drawImage(tankSprite, -SIZE/2, -SIZE/2, SIZE, SIZE, null);
 
-            // Draw cannon enhancement for damage boost
             if (damageBoostTimer > 0) {
                 g.setColor(Color.RED);
                 g.setStroke(new BasicStroke(3));
@@ -181,7 +177,6 @@ class Rock {
                 g.setStroke(new BasicStroke(1));
             }
         } else {
-            // Fallback to original drawing code
             Color rockColor = color;
             if (speedBoostTimer > 0) {
                 rockColor = new Color(255, 255, 0, 200);
@@ -213,7 +208,6 @@ class Rock {
 
         g.setTransform(old);
 
-        // Draw effects
         if (hasRockShield) {
             BufferedImage shieldSprite = spriteManager.getSprite("shield");
             if (shieldSprite != null) {
@@ -221,7 +215,6 @@ class Rock {
                 g.drawImage(shieldSprite, (int)x - 8, (int)y - 8, SIZE + 16, SIZE + 16, null);
                 g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1.0f));
             } else {
-                // Fallback shield effect
                 g.setColor(new Color(139, 69, 19, 100));
                 g.fillOval((int)x - 8, (int)y - 8, SIZE + 16, SIZE + 16);
                 g.setColor(new Color(160, 82, 45));
@@ -241,7 +234,6 @@ class Rock {
             }
         }
 
-        // Health bar above tank
         g.setColor(Color.RED);
         g.fillRect((int)x, (int)y - 15, SIZE, 5);
         g.setColor(Color.GREEN);
@@ -251,7 +243,6 @@ class Rock {
         g.drawRect((int)x, (int)y - 15, SIZE, 5);
     }
 
-    // Getters
     public double getX() { return x; }
     public double getY() { return y; }
     public Color getColor() { return color; }

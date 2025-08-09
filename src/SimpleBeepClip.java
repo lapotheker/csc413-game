@@ -29,7 +29,6 @@ public class SimpleBeepClip {
                 clip.start();
             }
         } catch (Exception e) {
-            // Silently ignore audio errors
         }
     }
 }
