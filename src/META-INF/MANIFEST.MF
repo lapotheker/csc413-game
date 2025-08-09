@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Main-Class: TankWarsGame
+Created-By: 21.0.7 (Eclipse Adoptium)
+
