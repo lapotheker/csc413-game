@@ -178,35 +178,83 @@ class Rock {
                 g.setStroke(new BasicStroke(1));
             }
         } else {
-            Color rockColor = color;
+            Color baseRockColor = color;
             if (speedBoostTimer > 0) {
-                rockColor = new Color(255, 255, 0, 200);
+                baseRockColor = new Color(255, 255, 0, 200);
             }
 
-            g.setColor(rockColor);
-            int[] xPoints = {-SIZE/2, -SIZE/3, SIZE/3, SIZE/2, SIZE/3, -SIZE/3};
-            int[] yPoints = {-SIZE/3, -SIZE/2, -SIZE/2, -SIZE/3, SIZE/2, SIZE/3};
-            g.fillPolygon(xPoints, yPoints, 6);
+            g.setColor(baseRockColor);
+            int[] xPoints = {-SIZE/2, -SIZE/3, -SIZE/4, 0, SIZE/5, SIZE/3, SIZE/2, SIZE/3, SIZE/6, 0, -SIZE/6, -SIZE/3};
+            int[] yPoints = {-SIZE/5, -SIZE/2, -SIZE/3, -SIZE/2, -SIZE/3, -SIZE/4, 0, SIZE/4, SIZE/2, SIZE/3, SIZE/2, SIZE/6};
+            g.fillPolygon(xPoints, yPoints, 12);
 
-            g.setColor(rockColor.darker());
-            g.fillOval(-10, -8, 8, 6);
-            g.fillOval(5, -12, 6, 8);
-            g.fillOval(-8, 8, 10, 7);
-            g.fillOval(8, 5, 7, 9);
+            g.fillOval(-SIZE/2 + 2, -SIZE/3, SIZE/4, SIZE/5);
+            g.fillOval(SIZE/4, -SIZE/4, SIZE/3, SIZE/4);
+            g.fillOval(-SIZE/4, SIZE/5, SIZE/3, SIZE/3);
+            g.fillOval(SIZE/6, SIZE/4, SIZE/4, SIZE/5);
+
+            g.setColor(baseRockColor.darker());
+            g.fillOval(-12, -10, 10, 8);
+            g.fillOval(6, -14, 8, 10);
+            g.fillOval(-10, 6, 12, 9);
+            g.fillOval(7, 4, 9, 11);
+            g.fillOval(-5, -2, 6, 5);
+
+            g.setColor(baseRockColor.darker().darker());
+            g.fillOval(-8, -6, 5, 4);
+            g.fillOval(8, -8, 4, 6);
+            g.fillOval(-6, 8, 6, 4);
+            g.fillOval(10, 8, 4, 5);
+            g.fillOval(2, 0, 3, 4);
+
+            g.setColor(baseRockColor.brighter());
+            g.fillOval(-10, -8, 2, 2);
+            g.fillOval(8, -10, 2, 2);
+            g.fillOval(-8, 10, 2, 2);
+            g.fillOval(12, 6, 2, 2);
+            g.fillOval(0, -5, 2, 2);
+            g.fillOval(-3, 5, 2, 2);
 
             g.setColor(Color.BLACK);
-            g.drawPolygon(xPoints, yPoints, 6);
+            g.setStroke(new BasicStroke(1, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g.drawLine(-8, -12, -5, -8);
+            g.drawLine(6, -10, 10, -6);
+            g.drawLine(-6, 8, -2, 12);
+            g.drawLine(8, 10, 12, 8);
 
-            Color cannonColor = color.darker();
+            g.setStroke(new BasicStroke(2));
+            g.drawPolygon(xPoints, yPoints, 12);
+
+            g.setStroke(new BasicStroke(1));
+            g.drawOval(-SIZE/2 + 2, -SIZE/3, SIZE/4, SIZE/5);
+            g.drawOval(SIZE/4, -SIZE/4, SIZE/3, SIZE/4);
+            g.drawOval(-SIZE/4, SIZE/5, SIZE/3, SIZE/3);
+            g.drawOval(SIZE/6, SIZE/4, SIZE/4, SIZE/5);
+
+            Color cannonColor = baseRockColor.darker();
             if (damageBoostTimer > 0) {
-                cannonColor = Color.RED;
+                cannonColor = Color.RED.darker();
             }
-            g.setColor(cannonColor);
-            g.fillRect(SIZE/2 - 5, -4, 18, 8);
-            g.setColor(Color.BLACK);
-            g.drawRect(SIZE/2 - 5, -4, 18, 8);
-        }
 
+            g.setColor(cannonColor);
+            int[] cannonX = {SIZE/2 - 6, SIZE/2 + 15, SIZE/2 + 18, SIZE/2 + 12, SIZE/2 - 3};
+            int[] cannonY = {-6, -4, 0, 6, 4};
+            g.fillPolygon(cannonX, cannonY, 5);
+
+            g.setColor(cannonColor.darker());
+            g.fillOval(SIZE/2 + 2, -2, 3, 2);
+            g.fillOval(SIZE/2 + 8, 1, 2, 3);
+
+            g.setColor(Color.BLACK);
+            g.setStroke(new BasicStroke(1));
+            g.drawPolygon(cannonX, cannonY, 5);
+
+            g.setColor(baseRockColor.darker());
+            g.fillOval(-SIZE/2 - 3, SIZE/3, 4, 3);
+            g.fillOval(SIZE/2 - 1, SIZE/4, 3, 4);
+            g.fillOval(-SIZE/3, SIZE/2 + 1, 5, 3);
+            g.fillOval(SIZE/4, SIZE/2, 3, 3);
+        }
         g.setTransform(old);
 
         if (hasRockShield) {
