@@ -1,3 +1,4 @@
+
 import java.awt.*;
 import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
@@ -253,4 +254,3 @@ class Rock {
     public double getSpeedMultiplier() { return speedMultiplier; }
     public double getDamageMultiplier() { return damageMultiplier; }
 }
-
