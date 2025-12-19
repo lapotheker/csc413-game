@@ -1,20 +1,4 @@
-# csc413-tankgame
 
-
-| Student Information |                     |
-|:-------------------:|---------------------|
-|  Student Name       | Leigh Apotheker     |
-|  Student Email      | lapotheker@sfsu.edu |
-
-
-## Purpose of jar Folder 
-The jar folder will store the built jar of your term project.
-
-`NO SOURCE CODE SHOULD BE IN THIS FOLDER. DOING SO WILL CAUSE POINTS TO BE DEDUCTED
-
-`THIS FOLDER CAN NOT BE DELETED OR MOVED`
-
-# Required Information when Submitting Tank Game
 
 ## Version of Java Used: 21.0.7
 
@@ -26,7 +10,7 @@ The jar folder will store the built jar of your term project.
  
 ## Steps to run your Project: java -jar TankWarsGame.jar or to run after compiled: java TankWarsGame
 
-## Controls to play your Game: 
+## Controls:
 
 |               | Player 1  | Player 2    |
 |---------------|-----------|-------------|
@@ -36,4 +20,4 @@ The jar folder will store the built jar of your term project.
 |  Rotate Right | D         | Right arrow |
 |  Shoot        | Space bar | Enter       |
 
-<!-- You may add more controls if you need to. -->
+
